@@ -9,6 +9,7 @@ import { errorHandler, notFoundHandler } from "./middleware/errors";
 import { meRoutes } from "./modules/me/routes";
 import { catalogRoutes } from "./modules/catalog/routes";
 import { mediaRoutes } from "./modules/media/routes";
+import { artworkRoutes } from "./modules/artworks/routes";
 
 const app = new Hono<AppEnv>();
 
@@ -22,6 +23,7 @@ app.route("/health", healthRoutes);
 app.route("/me", meRoutes);
 app.route("/catalog", catalogRoutes);
 app.route("/media", mediaRoutes);
+app.route("/artworks", artworkRoutes);
 
 // Manejo de errores
 app.notFound(notFoundHandler);

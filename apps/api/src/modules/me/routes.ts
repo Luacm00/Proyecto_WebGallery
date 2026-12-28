@@ -37,3 +37,50 @@ meRoutes.get("/", async (c) => {
     whatsappPublic: perfil.whatsapp_public,
   });
 });
+
+// --- GET /me/artworks ---
+// Lista todas las obras del artista logueado (RLS filtra por artist_id)
+meRoutes.get("/artworks", async (c) => {
+  const user = c.get("user");
+  const db = supabaseComoUsuario(c.env, user.token);
+
+  const { data, error } = await db
+    .from("artworks")
+    .select(
+      `
+            id, title, description, year, dimensions,
+            image_key, width, height, dominant_color,
+            status, reject_reason, created_at, updated_at,
+            category_id, categories(slug, name)    
+        `,
+    )
+    .eq("artist_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) throw new Error(`artworks.list: ${error.message}`);
+
+  return c.json({
+    items: data.map((r: any) => ({
+      id: r.id,
+      title: r.title,
+      description: r.description,
+      year: r.year,
+      dimensions: r.dimensions,
+      imageKey: r.image_key,
+      width: r.width,
+      height: r.height,
+      dominantColor: r.dominant_color,
+      status: r.status,
+      rejectReason: r.reject_reason,
+      createdAt: r.created_at,
+      updatedAt: r.updated_at,
+      category: r.categories
+        ? {
+            id: r.category_id,
+            slug: r.categories.slug,
+            name: r.categories.name,
+          }
+        : null,
+    })),
+  });
+});
