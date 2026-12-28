@@ -8,6 +8,7 @@ import { healthRoutes } from "./modules/health/routes";
 import { errorHandler, notFoundHandler } from "./middleware/errors";
 import { meRoutes } from "./modules/me/routes";
 import { catalogRoutes } from "./modules/catalog/routes";
+import { mediaRoutes } from "./modules/media/routes";
 
 const app = new Hono<AppEnv>();
 
@@ -20,6 +21,7 @@ app.use("*", corsMiddleware); // 4. permisos entre dominios
 app.route("/health", healthRoutes);
 app.route("/me", meRoutes);
 app.route("/catalog", catalogRoutes);
+app.route("/media", mediaRoutes);
 
 // Manejo de errores
 app.notFound(notFoundHandler);

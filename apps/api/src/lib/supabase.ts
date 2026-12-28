@@ -20,3 +20,12 @@ export function supabasePublico(env: Env) {
   });
 }
 
+/**
+ * Cliente con permisos totales (service_role): salta RLS.
+ * Solo para operaciones del servidor donde no hay usuario, como servir imágenes públicas.
+ */
+export function supabaseAdmin(env: Env) {
+  return createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
