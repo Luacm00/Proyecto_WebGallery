@@ -42,7 +42,12 @@ export default function Panel() {
       {/*Cabecera*/}
       <div className="d-flex justify-content-between align-items-start mb-4">
         <div>
-          <h1 className="h3 mb-1">Hola, {profile.displayName}</h1>
+          <Link
+            to="/panel/perfil"
+            className="btn btn-sm btn-outline-secondary mt-2"
+          >
+            <i className="bi bi-gear me-1"></i> Editar perfil
+          </Link>
           <p className="mb-0">
             Estado:{" "}
             <span className={`badge bg-${estado.clase}`}>{estado.texto}</span>
