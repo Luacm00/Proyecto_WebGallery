@@ -10,6 +10,7 @@ import { meRoutes } from "./modules/me/routes";
 import { catalogRoutes } from "./modules/catalog/routes";
 import { mediaRoutes } from "./modules/media/routes";
 import { artworkRoutes } from "./modules/artworks/routes";
+import { cleanupAbandonedUploads } from "./cron/cleanup";
 
 const app = new Hono<AppEnv>();
 
@@ -29,4 +30,9 @@ app.route("/artworks", artworkRoutes);
 app.notFound(notFoundHandler);
 app.onError(errorHandler);
 
-export default app;
+export default {
+  fetch: app.fetch,
+  async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(cleanupAbandonedUploads(env));
+  },
+};

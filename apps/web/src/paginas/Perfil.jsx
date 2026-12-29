@@ -1,10 +1,11 @@
-import { Form, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { useState } from "react";
 import { apiFetch } from "../lib/api";
+import { Alert, Form, Button, Card } from "react-bootstrap";
 
 export default function Perfil() {
-  const { profile, session, logout } = useAuth();
+  const { profile, session, signOut } = useAuth();
   const navigate = useNavigate();
   const token = session?.access_token;
 
