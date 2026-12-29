@@ -5,6 +5,7 @@ import { AppError } from "../../middleware/errors";
 import { supabaseComoUsuario, supabaseAdmin } from "../../lib/supabase";
 import { validar } from "../../lib/validate";
 import { z } from "zod";
+import { mediaUrl } from "../../lib/media";
 
 export const meRoutes = new Hono<AppEnv>();
 
@@ -84,7 +85,7 @@ meRoutes.get("/artworks", async (c) => {
       description: r.description,
       year: r.year,
       dimensions: r.dimensions,
-      imageKey: r.image_key,
+      imageUrl: mediaUrl(c.env, r.image_key),
       width: r.width,
       height: r.height,
       dominantColor: r.dominant_color,

@@ -13,7 +13,7 @@
     "ALLOWED_ORIGINS": "http://localhost:3000,https://webgallery-2bc.pages.dev",
     "SUPABASE_URL": "http://127.0.0.1:56321",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
-    "MEDIA_BASE_URL": "http://localhost:3000/img"
+    "MEDIA_BASE_URL": "http://localhost:3000/media/artworks"
   },
 
   "env": {

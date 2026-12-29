@@ -20,6 +20,7 @@ import Privacidad from "./paginas/Privacidad";
 import CategoriaDetalle from "./paginas/CategoriaDetalle";
 import ObraDetalle from "./paginas/ObraDetalle";
 import ArtistaDetalle from "./paginas/ArtistaDetalle";
+import SubirObra from "./paginas/SubirObra";
 
 const App = () => {
   return (
@@ -42,6 +43,14 @@ const App = () => {
               element={
                 <ProtectedRoute>
                   <Panel />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/panel/subir"
+              element={
+                <ProtectedRoute>
+                  <SubirObra />
                 </ProtectedRoute>
               }
             />

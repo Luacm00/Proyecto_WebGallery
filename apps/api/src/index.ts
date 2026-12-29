@@ -15,7 +15,7 @@ const app = new Hono<AppEnv>();
 
 app.use("*", requestId()); // 1. ID unico por petición (cabecera X-Request-Id)
 app.use("*", logger()); // 2. log de método, ruta, estado y duración
-app.use("*", secureHeaders()); // 3. cabeceras de seguridad, como en el frontend
+app.use("*", secureHeaders({ crossOriginResourcePolicy: false })); // 3. cabeceras de seguridad, como en el frontend
 app.use("*", corsMiddleware); // 4. permisos entre dominios
 
 // Módulos

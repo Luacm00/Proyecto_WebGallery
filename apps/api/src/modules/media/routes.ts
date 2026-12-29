@@ -44,10 +44,8 @@ mediaRoutes.get("/*", async (c) => {
   };
   const contentType = contentTypes[ext ?? ""] ?? "application/octet-stream";
 
-  return new Response(data, {
-    headers: {
-      "Content-Type": contentType,
-      "Cache-Control": "public, max-age=31536000, immutable",
-    },
-  });
+  c.header("Content-Type", contentType);
+  c.header("Cache-Control", "public, max-age=31536000, immutable");
+  c.header("Cross-Origin-Resource-Policy", "cross-origin");
+  return c.body(data);
 });
