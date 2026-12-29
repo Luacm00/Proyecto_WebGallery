@@ -56,11 +56,12 @@ function fallo(contexto: string, message: string): never {
 export async function listCategories(db: SupabaseClient, env: Env) {
   const { data, error } = await db
     .from("categories") // RLS ya filtra: anon solo ve las activas
-    .select("slug, name, description, how_to, materials, cover_key")
+    .select("id, slug, name, description, how_to, materials, cover_key")
     .order("sort_order");
 
   if (error) fallo("listCategories", error.message);
   return data.map((c) => ({
+    id: c.id,
     slug: c.slug,
     name: c.name,
     description: c.description,

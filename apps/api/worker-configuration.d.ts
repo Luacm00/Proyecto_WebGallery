@@ -6,6 +6,7 @@ interface __BaseEnv_Env {
 	SUPABASE_URL: "https://dhflmjozpomcsnanesno.supabase.co" | "http://127.0.0.1:55321";
 	SUPABASE_PUBLISHABLE_KEY: "sb_publishable_eu5_TkwMPCSZhpBvT7Ft-A_7d-vwVxB" | "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH";
 	MEDIA_BASE_URL: "https://webgallery-2bc.pages.dev/img" | "http://localhost:3000/img";
+    SUPABASE_SERVICE_ROLE_KEY: string;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
