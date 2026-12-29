@@ -12,7 +12,7 @@ export const corsMiddleware: MiddlewareHandler<AppEnv> = (c, next) => {
     // Devolver el origen = permitido. Devolver null = el navegador bloquea.
     origin: (origin) =>
       allowed.includes(origin) || PREVIEW_ORIGIN.test(origin) ? origin : null,
-    allowMethods: ["GET", "POST", "PATCH", "DELETE"],
+    allowMethods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
     allowHeaders: ["Authorization", "Content-Type"],
     maxAge: 600, // el navegador recuerda el permiso 10 min (menos peticiones previas)
   })(c, next);

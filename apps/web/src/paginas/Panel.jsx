@@ -3,6 +3,11 @@ import { useAuth } from "../auth/AuthProvider";
 import { useMyArtworks } from "../panel/queries";
 import Cargando from "../componentes/estado/Cargando";
 import ErrorCarga from "../componentes/estado/ErrorCarga";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { panelKeys } from "../panel/queries";
+import ModalEditarObra from "../panel/ModalEditarObra";
+import ModalBorrarObra from "../panel/ModalBorrarObra";
 
 const ESTADO_PERFIL = {
   pending: { texto: "En revisión", clase: "warning" },
@@ -76,15 +81,23 @@ export default function Panel() {
 }
 
 function ObraPanel({ obra }) {
+  const { session } = useAuth();
+  const queryClient = useQueryClient();
+  const [modal, setModal] = useState(null); // "editar" | "borrar" | null
+
   const badge = ESTADO_OBRA[obra.status] ?? {
     texto: obra.status,
     clase: "secondary",
   };
 
+  function refresh() {
+    setModal(null);
+    queryClient.invalidateQueries({ queryKey: panelKeys.myArtworks });
+  }
+
   return (
     <div className="col-6 col-md-4 col-lg-3">
       <div className="card h-100">
-        {/*Miniatura con color dominante como fondo mientras carga */}
         <div
           className="card-img-top"
           style={{
@@ -112,8 +125,41 @@ function ObraPanel({ obra }) {
               {obra.rejectReason}
             </p>
           )}
+          <div className="mt-2 d-flex gap-1">
+            <button
+              className="btn btn-sm btn-outline-secondary"
+              onClick={() => setModal("editar")}
+              title="Editar"
+            >
+              <i className="bi bi-pencil"></i>
+            </button>
+            <button
+              className="btn btn-sm btn-outline-danger"
+              onClick={() => setModal("borrar")}
+              title="Borrar"
+            >
+              <i className="bi bi-trash"></i>
+            </button>
+          </div>
         </div>
       </div>
+
+      {modal === "editar" && (
+        <ModalEditarObra
+          obra={obra}
+          token={session?.access_token}
+          onSave={refresh}
+          onClose={() => setModal(null)}
+        />
+      )}
+      {modal === "borrar" && (
+        <ModalBorrarObra
+          obra={obra}
+          token={session?.access_token}
+          onDeleted={refresh}
+          onClose={() => setModal(null)}
+        />
+      )}
     </div>
   );
 }
