@@ -13,7 +13,7 @@ adminRoutes.use("*", requireAuth);
 adminRoutes.use("*", requireAdmin);
 
 // --- Schemas ---
-const idSchema = z.string().uuid();
+const idSchema = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
 
 const updateArtistStatusSchema = z.object({
   status: z.enum(["approved", "suspended"]),
