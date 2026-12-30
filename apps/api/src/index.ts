@@ -11,6 +11,7 @@ import { catalogRoutes } from "./modules/catalog/routes";
 import { mediaRoutes } from "./modules/media/routes";
 import { artworkRoutes } from "./modules/artworks/routes";
 import { cleanupAbandonedUploads } from "./cron/cleanup";
+import { adminRoutes } from "./modules/admin/routes";
 
 const app = new Hono<AppEnv>();
 
@@ -25,6 +26,7 @@ app.route("/me", meRoutes);
 app.route("/catalog", catalogRoutes);
 app.route("/media", mediaRoutes);
 app.route("/artworks", artworkRoutes);
+app.route("/admin", adminRoutes);
 
 // Manejo de errores
 app.notFound(notFoundHandler);
